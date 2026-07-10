@@ -1,15 +1,17 @@
-function ListGroup(){
-    let items = [
-        "New York",
-        "Tokiyo",
-        "London",
-        "Perth",
-        "Paris"
-    ]
+import { useState } from "react"
+// { items: [] , heading: string }
 
+interface ListGroupProps{
+    items : string[] ;
+    heading : string ;
+    onSelectItem : (item:string) => void
+}
+
+function ListGroup({items,heading , onSelectItem} : ListGroupProps){
+    
     //items = []
 
-    let selectedIndex = 0
+    const [selectedIndex ,setSelectedIndex ] = useState(0)
 
     const getMessage = () => {
         items.length === 0 && <p>No item found!</p>
@@ -17,14 +19,14 @@ function ListGroup(){
 
     return (
         <>
-            <h1>List Group</h1>
+            <h1>{heading}</h1>
             {   items.length === 0 && <p>No item found!</p> }
             <ul className="list-group">
                 {   
                     items.map( ( item , index ) => 
                         <li 
                             key={item} className={ selectedIndex === index ? 'list-group-item active':'list-group-item' }
-                            onClick={ () => { selectedIndex =index } }
+                            onClick={ () => { setSelectedIndex(index); onSelectItem(item) } }
                         >
                             {item}
                         </li> 
